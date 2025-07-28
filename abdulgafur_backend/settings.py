@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'academics',
     'contact',
     'master',
+    'rest_framework_simplejwt',
 ]
 
 INSTALLED_APPS += [

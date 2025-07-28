@@ -1,24 +1,19 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-# Create your models here.
-
 class User(AbstractUser):
-    ROLE_CHOICES = (
-        ('admin', 'Admin'),
-        ('general', 'General'),
-    )
-    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='general')
-    full_name = models.CharField(max_length=150, blank=True)
+    role = models.CharField(max_length=40, default='General', blank=True, null=True)
+    is_approved = models.BooleanField(default=False)
+    profile_picture = models.ImageField(upload_to='image/', blank=True, null=True)
+    phone = models.CharField(max_length=15, blank=True, null=True)
 
     def save(self, *args, **kwargs):
-        if self.role == 'admin':
-            self.is_staff = True
-            self.is_superuser = True
-        else:
-            self.is_staff = False
-            self.is_superuser = False
-        super().save(*args, **kwargs)
+        if self.is_superuser:
+            self.role = 'admin'
+            self.is_approved = True
+        elif not self.role:  # If the role is not provided, assign the default 'Assistant Accountant'
+            self.role = 'General'
+        super().save(*args, **kwargs)  # Call the original save method
 
     def __str__(self):
-        return f"{self.username} ({self.role})"
+        return self.username
