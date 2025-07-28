@@ -25,7 +25,7 @@ class IsAdmin(BasePermission):
 class UserRegistrationView(ListCreateAPIView):
     permission_classes = [AllowAny]
 
-    queryset = User.objects.all()  # Replace `User` with your model name
+    queryset = User.objects.all() 
     serializer_class = UserRegistrationSerializer
 
     def create(self, request, *args, **kwargs):

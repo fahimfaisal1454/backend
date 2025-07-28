@@ -67,10 +67,6 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         data = super().validate(attrs)
         user = self.user
 
-        # Check if the user is approved
-        if not user.is_approved:
-            raise AuthenticationFailed("Your account has not been approved yet.")
-
         return data
 
 
@@ -118,7 +114,7 @@ class PasswordChangeSerializer(serializers.Serializer):
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'role', 'is_approved', 'profile_picture','phone']
+        fields = ['id', 'username', 'email', 'role', 'profile_picture','phone']
         
         
         
