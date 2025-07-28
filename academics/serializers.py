@@ -1,0 +1,28 @@
+from rest_framework import serializers
+from .models import ClassRoutine, ExamRoutine, Syllabus, Result
+
+
+
+class ClassRoutineSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClassRoutine
+        fields = '__all__'
+
+
+
+class ExamRoutineSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ExamRoutine
+        fields = '__all__'
+
+
+
+class SyllabusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Syllabus
+        fields = '__all__'
+
+class ResultSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Result
+        fields = '__all__' 
