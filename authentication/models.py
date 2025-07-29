@@ -15,7 +15,7 @@ class User(AbstractUser):
 
     def save(self, *args, **kwargs):
         if self.is_superuser:
-            self.role = 'admin'
+            self.role = 'Admin'
         elif not self.role:  # If the role is not provided, assign the default 'Assistant Accountant'
             self.role = 'General'
         super().save(*args, **kwargs)  # Call the original save method
