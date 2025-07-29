@@ -10,6 +10,8 @@ class InstitutionInfo(models.Model):
     address = models.CharField(max_length=255, blank=True)
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=20, blank=True)
+    logo = models.ImageField(upload_to='institution_logos/', blank=True, null=True)
+    institution_image = models.ImageField(upload_to='institution_images/', blank=True, null=True)
 
     def __str__(self):
         return self.name
@@ -41,3 +43,15 @@ class ManagingCommitteeMember(models.Model):
    
     def __str__(self):
         return f"{self.full_name} ({self.role})"
+    
+
+
+
+class Notice(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField(null=True, blank=True)
+    pdf_file = models.FileField(upload_to='notices/', blank=True, null=True)  # Changed to FileField
+    date = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
