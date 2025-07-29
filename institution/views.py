@@ -8,9 +8,6 @@ from .serializers import InstitutionInfoSerializer, PrincipalVicePrincipalSerial
 class InstitutionInfoViewSet(viewsets.ModelViewSet):
     queryset = InstitutionInfo.objects.all()
     serializer_class = InstitutionInfoSerializer
-
-    def get_queryset(self):
-        return InstitutionInfo.objects.all()[:1] 
     
 
 
