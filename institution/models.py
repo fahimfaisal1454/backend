@@ -8,6 +8,7 @@ class InstitutionInfo(models.Model):
     government_approval_date = models.DateField(blank=True, null=True)
     history = models.TextField(blank=True)
     address = models.CharField(max_length=255, blank=True)
+    address_code = models.CharField(max_length=255, blank=True)
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=20, blank=True)
     logo = models.ImageField(upload_to='institution_logos/', blank=True, null=True)
