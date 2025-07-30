@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-%h$alzm(49!l8vf#@c9-!-dslf!8pubj^jcy2u-9*9+pkfer5u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['agmss.edu.bd', 'www.agmss.edu.bd', '84.247.187.137', '127.0.0.1']
 
 
 # Application definition
@@ -78,9 +78,23 @@ MIDDLEWARE = [
 ]
 
 
+# CORS configuration
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
+    "http://localhost:5173", 
+    "https://agmss.edu.bd",
+    "http://agmss.edu.bd" 
 ]
+
+
+
+# For handling CSRF with cross-origin requests
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173", 
+    'https://agmss.edu.bd',
+    'https://www.agmss.edu.bd',
+    'http://127.0.0.1',
+]
+
 
 ROOT_URLCONF = 'abdulgafur_backend.urls'
 
