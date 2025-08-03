@@ -1,6 +1,6 @@
 from rest_framework import viewsets
-from .models import ClassName, Subject, GalleryItem
-from .serializers import ClassNameSerializer, SubjectSerializer, GalleryItemSerializer
+from .models import ClassName, Subject, GalleryItem, Banner
+from .serializers import *
 
 
 
@@ -21,3 +21,9 @@ class SubjectViewSet(viewsets.ModelViewSet):
 class GalleryItemViewSet(viewsets.ModelViewSet):
     queryset = GalleryItem.objects.all().order_by('-created_at')
     serializer_class = GalleryItemSerializer
+
+
+
+class BannerItemViewSet(viewsets.ModelViewSet):
+    queryset = Banner.objects.all().order_by('-created_at')[:4]
+    serializer_class = BannerItemSerializer 
