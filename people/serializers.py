@@ -1,9 +1,20 @@
 from rest_framework import serializers
 from .models import Teacher, Staff, Student
+from institution.utils.image_compressor import compress_image
 
 
 
 class TeacherSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().create(validated_data)
+    
+    def update(self, instance, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().update(instance, validated_data)
+    
     class Meta:
         model = Teacher
         fields = '__all__'
@@ -11,6 +22,16 @@ class TeacherSerializer(serializers.ModelSerializer):
 
 
 class StaffSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().create(validated_data)
+    
+    def update(self, instance, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().update(instance, validated_data)
+    
     class Meta:
         model = Staff
         fields = '__all__'
@@ -18,6 +39,16 @@ class StaffSerializer(serializers.ModelSerializer):
 
 
 class StudentSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().create(validated_data)
+    
+    def update(self, instance, validated_data):
+        if 'photo' in validated_data:
+            validated_data['photo'] = compress_image(validated_data['photo'], max_size_kb=200)
+        return super().update(instance, validated_data)
+    
     class Meta:
         model = Student
         fields = '__all__' 

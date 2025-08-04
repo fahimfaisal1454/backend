@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from .models import ClassName, Subject, GalleryItem, Banner
-
+from institution.utils.image_compressor import compress_image
 
 
 class ClassNameSerializer(serializers.ModelSerializer):
@@ -21,18 +21,36 @@ class SubjectSerializer(serializers.ModelSerializer):
 
 
 class GalleryItemSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'image' in validated_data:
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=200)
+        return super().create(validated_data)
+    
+
+    def update(self, instance, validated_data):
+        if 'image' in validated_data:
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=200)
+        return super().update(instance, validated_data)
+    
     class Meta:
         model = GalleryItem
         fields = '__all__'
 
 
+
+
 class BannerItemSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'image' in validated_data:
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=800)
+        return super().create(validated_data)
+    
+
+    def update(self, instance, validated_data):
+        if 'image' in validated_data:
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=800)
+        return super().update(instance, validated_data)
+    
     class Meta:
         model = Banner
         fields = '__all__'
-
-    def validate_image(self, image):
-        if image.size > 1 * 1024 * 1024:
-            raise serializers.ValidationError("Image must be less than 1MB.")
-        return image
-
