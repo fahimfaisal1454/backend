@@ -12,7 +12,7 @@ class InstitutionInfoViewSet(viewsets.ModelViewSet):
 
 
 class PrincipalVicePrincipalViewSet(viewsets.ModelViewSet):
-    queryset = PrincipalVicePrincipal.objects.filter(designation="principal")
+    queryset = PrincipalVicePrincipal.objects.all()
     serializer_class = PrincipalVicePrincipalSerializer
 
 
