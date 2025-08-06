@@ -4,9 +4,8 @@ from django.db import models
 
 class ContactInfo(models.Model):
     name = models.CharField(max_length=150)
-    email = models.EmailField(blank=True)
-    phone = models.CharField(max_length=20, blank=True)
-    address = models.CharField(max_length=255, blank=True)
+    email = models.EmailField(blank=True, null=True)
+    phone = models.CharField(max_length=20, blank=True, null=True)
     message = models.TextField(blank=True)
     date = models.DateField(auto_now_add=True, blank=True, null=True)
 
