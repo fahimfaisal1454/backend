@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-%h$alzm(49!l8vf#@c9-!-dslf!8pubj^jcy2u-9*9+pkfer5u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['agmss.edu.bd', 'www.agmss.edu.bd', '84.247.187.137', '127.0.0.1']
+ALLOWED_HOSTS = ['satighatass.edu.bd', 'www.satighatass.edu.bd', '84.247.187.137', '127.0.0.1']
 
 
 # Application definition
@@ -72,7 +72,7 @@ SIMPLE_JWT = {
 
 
 MIDDLEWARE = [
-       'corsheaders.middleware.CorsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
@@ -87,8 +87,8 @@ MIDDLEWARE = [
 # CORS configuration
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173", 
-    "https://agmss.edu.bd",
-    "http://agmss.edu.bd" 
+    "https://satighatass.edu.bd",
+    "http://satighatass.edu.bd" 
 ]
 
 
@@ -96,8 +96,8 @@ CORS_ALLOWED_ORIGINS = [
 # For handling CSRF with cross-origin requests
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173", 
-    'https://agmss.edu.bd',
-    'https://www.agmss.edu.bd',
+    'https://satighatass.edu.bd',
+    'https://www.satighatass.edu.bd',
     'http://127.0.0.1',
 ]
 

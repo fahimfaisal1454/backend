@@ -65,6 +65,21 @@ class ManagingCommitteeMemberSerializer(serializers.ModelSerializer):
 
 
 class NoticeSerializer(serializers.ModelSerializer):
+    def create(self, validated_data):
+        if 'pdf_file' in validated_data:
+            validated_data['pdf_file'] = compress_image(validated_data['pdf_file'])
+        return super().create(validated_data)
+
+
+    def update(self, instance, validated_data):
+        if 'pdf_file' in validated_data:
+            validated_data['pdf_file'] = compress_image(validated_data['pdf_file'])
+        return super().update(instance, validated_data)
+
     class Meta:
         model = Notice
         fields = ['id', 'title', 'description', 'pdf_file', 'date']
+
+
+    
+
