@@ -1,27 +1,37 @@
+import os
 from io import BytesIO
 from PIL import Image
 from django.core.files.base import ContentFile
 
-
-
-def compress_image(uploaded_image, max_size_kb=500, format="JPEG", quality=60):
-    if not uploaded_image:
+def compress_file(uploaded_file, max_size_kb=500, format="JPEG", quality=60):
+    if not uploaded_file:
         return None
 
-    img = Image.open(uploaded_image)
+    ext = os.path.splitext(uploaded_file.name)[1].lower()
 
-    if img.mode != 'RGB':
-        img = img.convert('RGB')
+    # If file is PDF → return as-is (or you can later add PDF compression logic)
+    if ext == ".pdf":
+        return uploaded_file  
 
-    buffer = BytesIO()
-    img.save(buffer, format=format, quality=quality, optimize=True)
-    size_kb = buffer.tell() / 1024
+    # Otherwise, try to treat it as an image
+    try:
+        img = Image.open(uploaded_file)
 
-    # If image is still too big, reduce quality further
-    while size_kb > max_size_kb and quality > 10:
+        if img.mode != 'RGB':
+            img = img.convert('RGB')
+
         buffer = BytesIO()
-        quality -= 5
         img.save(buffer, format=format, quality=quality, optimize=True)
         size_kb = buffer.tell() / 1024
 
-    return ContentFile(buffer.getvalue(), name=uploaded_image.name)
+        # Reduce quality if still too large
+        while size_kb > max_size_kb and quality > 10:
+            buffer = BytesIO()
+            quality -= 5
+            img.save(buffer, format=format, quality=quality, optimize=True)
+            size_kb = buffer.tell() / 1024
+
+        return ContentFile(buffer.getvalue(), name=uploaded_file.name)
+
+    except Exception:
+        return uploaded_file
