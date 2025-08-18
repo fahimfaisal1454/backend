@@ -47,6 +47,7 @@ class Student(models.Model):
 
 class PrincipalList(models.Model):
     name = models.CharField(max_length=255)
+    photo = models.ImageField(upload_to='principal_photos/', blank=True, null=True)
     phone = models.CharField(max_length=20)
     email = models.EmailField()
     from_date = models.DateField()
@@ -60,6 +61,7 @@ class PrincipalList(models.Model):
 
 class PresidentList(models.Model):
     name = models.CharField(max_length=255)
+    photo = models.ImageField(upload_to='president_photos/', blank=True, null=True)
     phone = models.CharField(max_length=20)
     email = models.EmailField()
     from_date = models.DateField()
