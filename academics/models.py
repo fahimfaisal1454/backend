@@ -42,14 +42,20 @@ class Syllabus(models.Model):
         return f"{self.class_name} {self.section} {self.subject}"
 
 
+
+
 class Result(models.Model):
-    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='results')
-    class_name = models.CharField(max_length=50)
-    section = models.CharField(max_length=20, blank=True)
-    subject = models.CharField(max_length=100)
-    full_mark = models.PositiveIntegerField()
-    obtained_mark = models.PositiveIntegerField()
-    gpa = models.DecimalField(max_digits=4, decimal_places=2)
+    year = models.PositiveIntegerField()
+    category = models.CharField(max_length=50, blank=True, null= True) #e.g., "public", "internal"
+    class_name = models.ForeignKey(
+        "master.ClassName",
+        on_delete=models.CASCADE,
+        related_name="results"
+    )
+    exam_name = models.CharField(max_length=100)
+    file = models.FileField(upload_to='result_files/')
+    
 
     def __str__(self):
-        return f"{self.student.full_name} ({self.student.roll_number}) - {self.subject}"
+        return f"{self.year} ({self.class_name}) - {self.exam_name}"
+

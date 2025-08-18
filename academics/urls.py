@@ -1,6 +1,6 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import ClassRoutineViewSet, ExamRoutineViewSet, SyllabusViewSet, ResultViewSet
+from .views import *
 
 router = DefaultRouter()
 router.register(r'class-routines', ClassRoutineViewSet)

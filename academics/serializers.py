@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import ClassRoutine, ExamRoutine, Syllabus, Result
+from .models import *
 
 
 
@@ -22,7 +22,11 @@ class SyllabusSerializer(serializers.ModelSerializer):
         model = Syllabus
         fields = '__all__'
 
+
+
 class ResultSerializer(serializers.ModelSerializer):
+    className = serializers.CharField(source='class_name.name', read_only=True)
+
     class Meta:
         model = Result
         fields = '__all__' 
