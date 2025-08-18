@@ -6,6 +6,8 @@ class InstitutionInfo(models.Model):
     government_approval_number = models.CharField(max_length=100, blank=True)
     government_approval_date = models.DateField(blank=True, null=True)
     history = models.TextField(blank=True)
+    mission = models.TextField(blank=True, null=True)
+    objective = models.TextField(blank=True, null=True)
     address = models.CharField(max_length=255, blank=True)
     address_code = models.CharField(max_length=255, blank=True)
     contact_email = models.EmailField(blank=True)
