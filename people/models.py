@@ -8,6 +8,7 @@ class Teacher(models.Model):
     contact_phone = models.CharField(max_length=20, blank=True)
     subject = models.CharField(max_length=100, blank=True)
     designation = models.CharField(max_length=100, blank=True)
+    teacher_intro = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.full_name
