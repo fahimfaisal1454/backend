@@ -42,3 +42,29 @@ class Student(models.Model):
 
     def __str__(self):
         return f"{self.full_name} ({self.roll_number})"
+    
+
+
+class PrincipalList(models.Model):
+    name = models.CharField(max_length=255)
+    phone = models.CharField(max_length=20)
+    email = models.EmailField()
+    from_date = models.DateField()
+    to_date = models.DateField()
+    remarks = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.to_date})"
+    
+
+
+class PresidentList(models.Model):
+    name = models.CharField(max_length=255)
+    phone = models.CharField(max_length=20)
+    email = models.EmailField()
+    from_date = models.DateField()
+    to_date = models.DateField()
+    remarks = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.to_date})"

@@ -3,7 +3,7 @@ from io import BytesIO
 from PIL import Image
 from django.core.files.base import ContentFile
 
-def compress_file(uploaded_file, max_size_kb=500, format="JPEG", quality=60):
+def compress_image(uploaded_file, max_size_kb=500, format="JPEG", quality=60):
     if not uploaded_file:
         return None
 

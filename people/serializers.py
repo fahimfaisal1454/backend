@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Teacher, Staff, Student
+from .models import Teacher, Staff, Student,PrincipalList, PresidentList
 from institution.utils.image_compressor import compress_image
 
 
@@ -52,3 +52,19 @@ class StudentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Student
         fields = '__all__' 
+
+
+
+
+
+class PrincipalListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PrincipalList
+        fields = '__all__'
+
+
+
+class PresidentListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PresidentList
+        fields = '__all__'
