@@ -78,7 +78,7 @@ class NoticeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Notice
-        fields = ['id', 'title', 'description', 'pdf_file', 'date']
+        fields = ['id', 'title', 'description','category', 'pdf_file', 'date']
 
 
     

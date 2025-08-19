@@ -55,7 +55,9 @@ class Notice(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(null=True, blank=True)
     pdf_file = models.FileField(upload_to='notices/', blank=True, null=True)  # Changed to FileField
-    date = models.DateTimeField(auto_now_add=True)
+    category = models.CharField(max_length=100, blank=True, null=True)  # e.g., "general", "admission", "exam"
+    date = models.DateTimeField(auto_now_add=True, blank=True, null=True)
+
 
     def __str__(self):
         return self.title
