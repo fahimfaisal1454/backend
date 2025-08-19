@@ -59,3 +59,13 @@ class Result(models.Model):
     def __str__(self):
         return f"{self.year} ({self.class_name}) - {self.exam_name}"
 
+
+
+class Routine(models.Model):
+    class_name = models.CharField(max_length=50)
+    category = models.CharField(max_length=50, blank=True, null=True)  # e.g., "class_routine", "exam_routine"
+    file = models.FileField(upload_to='routine_files/')
+
+    def __str__(self):
+        return f"{self.class_name} - {self.category if self.category else 'Routine'}"
+    

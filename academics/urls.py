@@ -7,6 +7,7 @@ router.register(r'class-routines', ClassRoutineViewSet)
 router.register(r'exam-routines', ExamRoutineViewSet)
 router.register(r'syllabus', SyllabusViewSet)
 router.register(r'results', ResultViewSet)
+router.register(r'routines', RoutineViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),
