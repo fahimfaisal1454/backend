@@ -31,6 +31,7 @@ urlpatterns += [
     path('api/', include('institution.urls')),
     path('api/', include('people.urls')),
     path('api/', include('master.urls')),
+    path('api/', include('acknowledgments.urls')),
 ]
 
 if settings.DEBUG:
