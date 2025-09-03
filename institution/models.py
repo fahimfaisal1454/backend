@@ -26,6 +26,7 @@ class PrincipalVicePrincipal(models.Model):
         ("headmaster", "Headmaster"),
         ("headmistress", "Headmistress"),
     ]
+    category = models.CharField(max_length=100, null= True, blank= True)
     full_name = models.CharField(max_length=150)
     designation = models.CharField(max_length=20, choices=DESIGNATION_CHOICES)
     photo = models.ImageField(upload_to='staff_photos/', blank=True, null=True)

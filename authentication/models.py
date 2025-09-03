@@ -7,6 +7,7 @@ class User(AbstractUser):
     ROLE_CHOICES = (
         ('Admin', 'Admin'),
         ('General', 'General'),
+        ('Teacher', 'Teacher'),
     )
 
     role = models.CharField(max_length=40, choices=ROLE_CHOICES, default='General',blank=True, null=True)

@@ -23,13 +23,13 @@ class SubjectSerializer(serializers.ModelSerializer):
 class GalleryItemSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         if 'image' in validated_data:
-            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=200)
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=100)
         return super().create(validated_data)
     
 
     def update(self, instance, validated_data):
         if 'image' in validated_data:
-            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=200)
+            validated_data['image'] = compress_image(validated_data['image'], max_size_kb=100)
         return super().update(instance, validated_data)
     
     class Meta:

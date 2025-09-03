@@ -32,7 +32,7 @@ class Student(models.Model):
     photo = models.ImageField(upload_to='student_photos/', blank=True, null=True)
     contact_email = models.EmailField(blank=True)
     contact_phone = models.CharField(max_length=20, blank=True)
-    roll_number = models.CharField(max_length=50, unique=True)
+    roll_number = models.CharField(max_length=50, blank=True)
     class_name = models.CharField(max_length=50)
     section = models.CharField(max_length=20, blank=True)
     date_of_birth = models.DateField(blank=True, null=True)
