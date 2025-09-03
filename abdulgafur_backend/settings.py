@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-%h$alzm(49!l8vf#@c9-!-dslf!8pubj^jcy2u-9*9+pkfer5u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['satighatass.edu.bd', 'www.satighatass.edu.bd', '84.247.187.137', '127.0.0.1']
+ALLOWED_HOSTS = ['naragaticollege.edu.bd', 'www.naragaticollege.edu.bd', '84.247.187.137', '127.0.0.1']
 
 
 # Application definition
@@ -87,20 +87,36 @@ MIDDLEWARE = [
 # CORS configuration
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173", 
-    "https://satighatass.edu.bd",
-    "http://satighatass.edu.bd" 
+    "https://naragaticollege.edu.bd",
+    "http://naragaticollege.edu.bd" 
 ]
-
 
 
 # For handling CSRF with cross-origin requests
 CSRF_TRUSTED_ORIGINS = [
     "http://localhost:5173", 
-    'https://satighatass.edu.bd',
-    'https://www.satighatass.edu.bd',
-    'http://127.0.0.1',
+    'https://naragaticollege.edu.bd',
+    'https://www.naragaticollege.edu.bd',
+    'http://naragaticollege.edu.bd',
+    'http://www.naragaticollege.edu.bd',
+    'http://127..0.0.1',
+    'http://0.0.0.0',
 ]
 
+SESSION_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SECURE = True
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
 
 ROOT_URLCONF = 'abdulgafur_backend.urls'
 
