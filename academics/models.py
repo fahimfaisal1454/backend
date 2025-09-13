@@ -1,7 +1,7 @@
 from django.db import models
 from people.models import Student
 
-# Create your models here.
+# Create your models here......
 
 class ClassRoutine(models.Model):
     class_name = models.CharField(max_length=50)

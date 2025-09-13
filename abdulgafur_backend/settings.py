@@ -16,12 +16,6 @@ SECRET_KEY = 'django-insecure-%h$alzm(49!l8vf#@c9-!-dslf!8pubj^jcy2u-9*9+pkfer5u
 # Set to False in production
 DEBUG = True
 
-<<<<<<< HEAD
-ALLOWED_HOSTS = ['naragaticollege.edu.bd', 'www.naragaticollege.edu.bd', '84.247.187.137', '127.0.0.1']
-
-
-# Application definition
-=======
 ALLOWED_HOSTS = [
     'satighatass.edu.bd',
     'www.satighatass.edu.bd',
@@ -29,7 +23,6 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
 ]
->>>>>>> bcb441926d2a82b30f883bfdb91c69777a095e8e
 
 # -------------------------------------------------------------------
 # Installed apps
